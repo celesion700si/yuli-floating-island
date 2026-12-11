@@ -1,0 +1,1412 @@
+{
+ "schema_version": "1.1",
+ "updated_on": "2026-12-11",
+ "sources": {
+  "chongxi": {
+   "name": "崇羲篆體（現代字形參考）",
+   "by": "王心怡",
+   "publisher": "中央研究院小學堂",
+   "license": "CC BY-ND 3.0 TW",
+   "url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/"
+  }
+ },
+ "phrases": [
+  "甲上",
+  "再試一次",
+  "真是精彩",
+  "超越自己",
+  "漸入佳境",
+  "很棒",
+  "加油",
+  "我看見你的努力",
+  "想法有進步",
+  "創意滿分",
+  "尚待補充",
+  "請訂正",
+  "細讀",
+  "重寫",
+  "老師已閱"
+ ],
+ "common_chars": [
+  "甲",
+  "上",
+  "再",
+  "試",
+  "一",
+  "次",
+  "真",
+  "是",
+  "精",
+  "彩",
+  "超",
+  "越",
+  "自",
+  "己",
+  "漸",
+  "入",
+  "佳",
+  "境",
+  "很",
+  "棒",
+  "加",
+  "油",
+  "我",
+  "看",
+  "見",
+  "你",
+  "的",
+  "努",
+  "力",
+  "想",
+  "法",
+  "有",
+  "進",
+  "步",
+  "創",
+  "意",
+  "滿",
+  "分",
+  "尚",
+  "待",
+  "補",
+  "充",
+  "請",
+  "訂",
+  "正",
+  "細",
+  "讀",
+  "重",
+  "寫",
+  "老",
+  "師",
+  "已",
+  "閱"
+ ],
+ "characters": {
+  "甲": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/甲/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 27,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "上": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/上/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 1,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "再": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/再/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 3,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "試": {
+   "ids": "⿰言式",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/試/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 39,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "一": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/一/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 1,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "次": {
+   "ids": "⿰冫欠",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/次/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 21,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "真": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/真/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 28,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "是": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/是/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 18,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "精": {
+   "ids": "⿰米青",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/精/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 31,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "彩": {
+   "ids": "⿰采彡",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/彩/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 13,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "超": {
+   "ids": "⿺走召",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/超/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 40,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "越": {
+   "ids": "⿺走戉",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/越/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 40,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "自": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/自/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 34,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "己": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/己/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 12,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "漸": {
+   "ids": "⿰氵斬",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/漸/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 24,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "入": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/入/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 3,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "佳": {
+   "ids": "⿰亻圭",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/佳/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 2,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "境": {
+   "ids": "⿰土竟",
+   "ids_status": "draft",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/境/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 9,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "很": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/很/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 13,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "棒": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/棒/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 20,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "加": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/加/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 4,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "油": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/油/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 22,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "我": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/我/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 15,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "看": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/看/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 28,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "見": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/見/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 38,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "你": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/你/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 2,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "的": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/的/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 28,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "努": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/努/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 4,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "力": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/力/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 4,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "想": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/想/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 15,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "法": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/法/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 22,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "有": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/有/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 19,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "進": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/進/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 42,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "步": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/步/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 21,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "創": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/創/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 4,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "意": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/意/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 14,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "滿": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/滿/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 24,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "分": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/分/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 4,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "尚": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/尚/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 11,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "待": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/待/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 13,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "補": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/補/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 38,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "充": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/充/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 3,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "請": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/請/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 39,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "訂": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/訂/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 38,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "正": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/正/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 21,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "細": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/細/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 32,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "讀": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/讀/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 39,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "重": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/重/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 43,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "寫": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/寫/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 11,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "老": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/老/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 33,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "師": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/師/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 12,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "已": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/已/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 12,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  },
+  "閱": {
+   "ids": null,
+   "ids_status": "unavailable",
+   "missing": {
+    "seal": false,
+    "clerical": true
+   },
+   "seal": [
+    {
+     "file": "glyphs/閱/seal-chongxi-01.png",
+     "by": "王心怡（書寫）；崇羲篆體製作團隊",
+     "work": "崇羲篆體字形表（常用字）",
+     "source": "中央研究院小學堂；使用者提供官方 PDF",
+     "source_url": "https://xiaoxue.iis.sinica.edu.tw/chongxi/download.htm",
+     "license": "CC BY-ND 3.0 TW or later",
+     "license_url": "https://creativecommons.org/licenses/by-nd/3.0/tw/",
+     "status": "verified",
+     "checked_on": "2026-12-12",
+     "source_page": 44,
+     "kind": "font_reference",
+     "note": "原 PDF 篆體欄裁切、等比縮放及白底留白；非古人墨跡。"
+    }
+   ],
+   "clerical": []
+  }
+ }
+}
