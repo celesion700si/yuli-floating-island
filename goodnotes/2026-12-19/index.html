@@ -466,10 +466,16 @@ if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)};
 /* saving: Claude page capability, else a normal download link */
 let DL=null;if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
-async function saveFile(blob,name){
- if(DL){try{await DL.save({filename:name,data:blob});toast('已存好：'+name);return}catch(e){if(e&&e.code==='declined')return}}
- if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
- toast('這個畫面不能直接下載：請長按圖片，選「加入照片」。');
+/* iPad / iPhone: open the share sheet so teachers can pick 儲存影像 (goes to Photos). Must be called straight from the tap, with no waiting before it. */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function asFile(blob,name){if(!IOS||!navigator.canShare||typeof File==='undefined')return null;try{const f=new File([blob],name,{type:blob.type||'image/png'});return navigator.canShare({files:[f]})?f:null}catch(e){return null}}
+function dlLink(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function saveFile(blob,name){
+ if(DL)return DL.save({filename:name,data:blob}).then(()=>toast('已存好：'+name)).catch(e=>{if(!(e&&e.code==='declined'))toast('這個畫面不能直接下載：請長按圖片，選「加入照片」。')});
+ if(window.claude){toast('這個畫面不能直接下載：請長按圖片，選「加入照片」。');return}
+ const f=asFile(blob,name);
+ if(f){return navigator.share({files:[f]}).catch(e=>{if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){toast('準備好了，請再按一次。');return}dlLink(blob,name);toast('已下載，到「檔案」App 的「下載項目」找。')})}
+ dlLink(blob,name);if(IOS)toast('已下載，到「檔案」App 的「下載項目」找。');
 }
 const chipGroup=(id,cb)=>{const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v};
 
@@ -485,7 +491,7 @@ function addMine(blob,name,label){
 /* fixed set (files to be added before 12/19) */
 const GIFS=[{"zh": "角色 08–10 揮手", "en": "Waving Trio", "file": "角色08-10_三角色揮手_480.gif", "grp": "角色素材庫", "orig": "stickers/g1.gif", "prev": "stickers/p1.webp", "mb": 0.7}, {"zh": "SEL 白瓷四角色", "en": "SEL Porcelain Four", "file": "SEL角色_白瓷四角色_480.gif", "grp": "角色素材庫", "orig": "stickers/g2.gif", "prev": "stickers/p2.webp", "mb": 0.5}, {"zh": "聖誕 01 雪橇與馴鹿", "en": "Sleigh & Reindeer", "file": "聖誕01_雪橇與馴鹿.gif", "grp": "聖誕系列", "orig": "stickers/g3.gif", "prev": "stickers/p3.webp", "mb": 1.3}, {"zh": "聖誕 02 黑毛怪與山頂", "en": "Mountain Yak", "file": "聖誕02_黑毛怪與山頂.gif", "grp": "聖誕系列", "orig": "stickers/g4.gif", "prev": "stickers/p4.webp", "mb": 0.7}, {"zh": "聖誕 03 雪人好朋友", "en": "Snowman Friend", "file": "聖誕03_雪人好朋友.gif", "grp": "聖誕系列", "orig": "stickers/g5.gif", "prev": "stickers/p5.webp", "mb": 0.2}, {"zh": "聖誕 04 禮物怪獸", "en": "Gift Monster", "file": "聖誕04_禮物怪獸.gif", "grp": "聖誕系列", "orig": "stickers/g6.gif", "prev": "stickers/p6.webp", "mb": 0.6}];
 $('#fixed').innerHTML=GIFS.map((g,i)=>`<figure class="gif"><img alt="${g.zh} ${g.en}" data-i="${i}"><figcaption><b>${g.zh}</b><span>${g.en} · ${g.grp}</span></figcaption><button class="chip" data-g="${i}">下載 GIF <small>${g.mb} MB</small></button></figure>`).join('');
-const fileBlob=async p=>{const r=await fetch(p);if(!r.ok)throw new Error(r.status);return r.blob()};
+const BLOBS={};const fileBlob=p=>BLOBS[p]||(BLOBS[p]=fetch(p).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).catch(e=>{delete BLOBS[p];throw e}));
 (()=>{const imgs=$('#fixed').querySelectorAll('img'),put=()=>imgs.forEach(async im=>{if(im.src)return;try{im.src=URL.createObjectURL(await fileBlob(GIFS[+im.dataset.i].prev))}catch(e){im.classList.add('miss')}});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){put();io.disconnect()}},{rootMargin:'600px'});io.observe($('#fixed'))}else put()})();
 
@@ -518,12 +524,13 @@ const loadImg=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(i
 const dataBlob=async(src,type='image/png')=>{const b=atob(src.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type})};
 function showInfo(){const s=seals[cur];if(!s)return;$('#sealInfo').innerHTML=s.zh?`<b>${s.n} ${s.zh}</b> <span class="hand">${s.en}</span><br>${s.use}`:`<b>${s.name}</b> 你的名字章`}
 async function buildShelf(){
- seals=await Promise.all(STAMPS.map(async t=>{const im=await loadImg(t.src),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return{...t,name:t.zh,c}}));
+ seals=await Promise.all(STAMPS.map(async t=>({...t,name:t.zh,blob:await dataBlob(t.src)})));
  $('#shelf').innerHTML=seals.map((s,i)=>`<button aria-pressed="${i===cur}" aria-label="${s.n} ${s.zh} ${s.en}" title="${s.zh} · ${s.en}" data-i="${i}"><img alt="" src="${s.src}"></button>`).join('');
  showInfo();
 }
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;$('#shelf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showInfo()});
-$('#saveOne').onclick=async()=>{const s=seals[cur];if(!s)return;saveFile(s.src?await dataBlob(s.src):await toBlob(s.c),s.file||('seal-'+s.name+'.png'))};
+$('#saveOne').onclick=()=>{const s=seals[cur];if(!s){toast('印章還在載入，請再按一次。');return}saveFile(s.blob,s.file||('seal-'+s.name+'.png'))};
+$('#fixed').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-g]');if(b)fileBlob(GIFS[+b.dataset.g].orig).catch(()=>{})});
 $('#fixed').addEventListener('click',async e=>{const b=e.target.closest('button[data-g]');if(!b||b.disabled)return;const g=GIFS[+b.dataset.g];b.disabled=true;try{saveFile(await fileBlob(g.orig),g.file)}catch(err){toast('原檔暫時拿不到，請稍後再試。')}finally{b.disabled=false}});
 buildShelf().catch(()=>{});
 
@@ -578,7 +585,7 @@ function zOpen(c,vi){
   const vs=zVersions(ZDATA&&ZDATA.characters[c]);if(!vs.length)return;
   vi=Math.max(0,Math.min(vi||0,vs.length-1));const {k,g,i}=vs[vi];zCur={c,k,g,i};
   $('#zBoxT').textContent=`${c} · ${ZKIND[k]}`;
-  const im=$('#zBigImg');im.src=ZBASE+g.file;im.alt=`${c}，${ZKIND[k]}字形`;
+  const im=$('#zBigImg');im.src=ZBASE+g.file;fileBlob(ZBASE+g.file).catch(()=>{});im.alt=`${c}，${ZKIND[k]}字形`;
   $('#zVer').innerHTML=vs.length>1?vs.map((x,j)=>`<button class="chip" type="button" data-zv="${j}" aria-pressed="${j===vi}">${ZKIND[x.k]} ${x.i+1}</button>`).join(''):'';
   const src=zSafeUrl(g.source_url),lic=zSafeUrl(g.license_url);
   $('#zCred').innerHTML=zEsc(zCredit(g))+(src?` <a href="${zEsc(src)}" target="_blank" rel="noopener">出處</a>`:'')+(lic?` · <a href="${zEsc(lic)}" target="_blank" rel="noopener">授權</a>`:'');
@@ -601,7 +608,7 @@ function zCloseBox(){const box=$('#zBox');if(box.hidden)return;box.hidden=true;z
   document.addEventListener('keydown',e=>{if(e.key==='Escape')zCloseBox()});
   $('#zSave').onclick=async()=>{
     if(!zCur)return;const {c,k,g}=zCur,btn=$('#zSave');btn.disabled=true;
-    try{const r=await fetch(ZBASE+g.file);if(!r.ok)throw 0;saveFile(await r.blob(),`${ZKIND[k]}_${c}_崇羲.png`)}
+    try{await saveFile(await fileBlob(ZBASE+g.file),`${ZKIND[k]}_${c}_崇羲.png`)}
     catch(err){toast('這張字形暫時拿不到，請長按圖片，選「加入照片」。')}
     finally{btn.disabled=false}
   };
