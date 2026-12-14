@@ -463,7 +463,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  setTimeout(()=>jump(t,hash),560);setTimeout(()=>{wipeEl.classList.remove('go');wiping=false},1350)});
 const divs=document.querySelectorAll('.divider');
 if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.45});divs.forEach(d=>io.observe(d))}else divs.forEach(d=>d.classList.add('in'));
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)};
+const toast=(t,ms=3200)=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)};
 /* saving: Claude page capability, else a normal download link */
 let DL=null;if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
 /* iPad / iPhone: open the share sheet so teachers can pick 儲存影像 (goes to Photos). Must be called straight from the tap, with no waiting before it. */
@@ -623,16 +623,41 @@ function markStale(){if(!gifBlob||busy||gifEdge===getEdge())return;$('#saveGif')
 function showEdge(){if(gifBlob&&!busy&&gifEdge===getEdge()){$('#saveGif').disabled=false;$('#stage').classList.remove('stale');$('#saveHint').textContent='做好了，按「存成 GIF」存下來。'}}
 const getEdge=chipGroup('#edge',v=>{drop.dataset.edge=v;markStale();showEdge()});
 const once=(el,ev,ms=4000)=>new Promise(r=>{let t;const f=()=>{clearTimeout(t);el.removeEventListener(ev,f);r(true)};t=setTimeout(()=>{el.removeEventListener(ev,f);r(false)},ms);el.addEventListener(ev,f)});
+/* iPhone/iPad often load only the metadata of a picked video (no frame data until it plays),
+   and in-app browsers (Facebook, LINE, IG) may block video entirely, so accept metadata and nudge playback */
+const IN_APP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|KAKAOTALK|Barcelona/i.test(navigator.userAgent);
+const SAFARI_TIP='請改用 Safari 打開這一頁再做 GIF：Facebook 點右下角的指南針，LINE 點右上角選單選「用預設瀏覽器開啟」。';
+const dur=v=>isFinite(v.duration)&&v.duration>0?v.duration:CLIP;
+const waitMedia=(v,ms)=>new Promise(r=>{
+ if(v.readyState>=1&&v.videoWidth>0)return r(true);
+ const evs=['loadedmetadata','loadeddata','canplay','error'];let t;
+ const done=ok=>{clearTimeout(t);evs.forEach(x=>v.removeEventListener(x,f));r(ok)};
+ const f=e=>{if(e.type==='error')done(false);else if(v.videoWidth>0)done(true)};
+ evs.forEach(x=>v.addEventListener(x,f));t=setTimeout(()=>done(v.videoWidth>0),ms);
+});
+let vURL=null;
 async function loadVideo(file){
- mode='video';drop.innerHTML='';drop.classList.add('has');const pv=document.createElement('div');pv.className='pv';const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.src=URL.createObjectURL(file);pv.append(v);drop.append(pv);video=v;
- const ok=await once(v,'loadeddata',8000);if(!ok||!v.videoWidth){toast('這段影片讀不到，換一段 MOV 或 MP4 試試。');mode=null;return}
+ if(video){try{video.pause()}catch(e){}}if(vURL)URL.revokeObjectURL(vURL);
+ mode=null;$('#make').disabled=true;
+ drop.innerHTML='';drop.classList.add('has');const pv=document.createElement('div');pv.className='pv';const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');pv.append(v);drop.append(pv);video=v;
+ vURL=URL.createObjectURL(file);v.src=vURL;v.load();
+ let ok=await waitMedia(v,15000);
+ if(!ok&&v.error){v.removeAttribute('src');v.load();v.src=vURL;v.load();ok=await waitMedia(v,10000)}
+ if(!ok&&!v.error){try{await v.play();v.pause()}catch(e){}ok=await waitMedia(v,5000)}
+ if(video!==v)return;
+ if(!ok){
+  const msg=IN_APP?SAFARI_TIP:(v.error&&v.error.code===4?'這台裝置讀不了這種影片格式，換一段 MP4 試試。':'這段影片讀不到，換一段 MOV 或 MP4 試試；還是不行就用 Safari 打開這一頁。');
+  toast(msg,7000);$('#srcInfo').textContent=msg;mode=null;return;
+ }
+ mode='video';
  try{await v.play();v.pause()}catch(e){}
- v.currentTime=0;
- $('#srcInfo').textContent=`影片 ${v.duration.toFixed(1)} 秒，會用前 ${Math.min(CLIP,v.duration).toFixed(1)} 秒做成貼紙。檔案只在你的裝置上處理。`;$('#make').disabled=false;
+ try{v.currentTime=0}catch(e){}
+ const D=dur(v);
+ $('#srcInfo').textContent=`影片 ${D.toFixed(1)} 秒，會用前 ${Math.min(CLIP,D).toFixed(1)} 秒做成貼紙。檔案只在你的裝置上處理。`;$('#make').disabled=false;
 }
-$('#fVideo').onchange=e=>e.target.files[0]&&loadVideo(e.target.files[0]);
+$('#fVideo').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&loadVideo(f)};
 drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')});drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
-drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');const fs=[...e.dataTransfer.files];const v=fs.find(f=>f.type.startsWith('video/'));v?loadVideo(v):toast('請放一段影片喔（MOV 或 MP4）。')});
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('on');const fs=[...e.dataTransfer.files];const v=fs.find(f=>f.type.startsWith('video/')||/\.(mov|mp4|m4v|webm)$/i.test(f.name));v?loadVideo(v):toast('請放一段影片喔（MOV 或 MP4）。')});
 
 const cv=document.createElement('canvas');cv.width=cv.height=SZ;const cx=cv.getContext('2d',{willReadFrequently:true});
 function shapePath(edge){const p=new Path2D();const m=edge==='circle'?10:12;if(edge==='circle')p.arc(SZ/2,SZ/2,SZ/2-m,0,Math.PI*2);else p.roundRect(m,m,SZ-2*m,SZ-2*m,54);return p}
@@ -666,7 +691,7 @@ function grabPlaying(v,L,fps,edge,onp){
 /* fallback: seek frame by frame, and wait until the seeked frame is really painted */
 async function grabSeeking(v,L,fps,edge,onp){
  const n=Math.max(4,Math.round(L*fps)),frames=[];v.pause();
- for(let i=0;i<n;i++){v.currentTime=Math.min(v.duration-.05,i/fps+.01);await once(v,'seeked',2000);await nextPaint(v);frames.push(frameFrom(v,v.videoWidth,v.videoHeight,edge));onp((i+1)/n);await tick()}
+ for(let i=0;i<n;i++){v.currentTime=Math.min(dur(v)-.05,i/fps+.01);await once(v,'seeked',2000);await nextPaint(v);frames.push(frameFrom(v,v.videoWidth,v.videoHeight,edge));onp((i+1)/n);await tick()}
  return frames;
 }
 $('#make').onclick=async()=>{
@@ -674,12 +699,12 @@ $('#make').onclick=async()=>{
  const edge=getEdge(),frames=[];let delay;
  try{
   if(mode==='video'){
-   const L=Math.min(CLIP,video.duration),fps=8;delay=12;
+   const L=Math.min(CLIP,dur(video)),fps=8;delay=12;
    const onp=f=>{prog.style.width=(5+60*f)+'%'};
    let got=await grabPlaying(video,L,fps,edge,onp);
    if(!moving(got)){prog.style.width='5%';got=await grabSeeking(video,L,fps,edge,onp)}
    video.pause();video.currentTime=0;
-   if(!moving(got)){busy=false;prog.style.width='0';$('#make').disabled=false;toast('這段影片讀不到會動的畫面。換一段影片，或用 Safari 重新打開這頁再試。');return}
+   if(!moving(got)){busy=false;prog.style.width='0';$('#make').disabled=false;toast(IN_APP?SAFARI_TIP:'這段影片讀不到會動的畫面。換一段影片，或用 Safari 重新打開這頁再試。',7000);return}
    frames.push(...got);
   }
   prog.style.width='70%';await tick();
