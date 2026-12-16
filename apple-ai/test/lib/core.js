@@ -2,10 +2,13 @@
 // 框一律用正規化座標 {x,y,w,h}（0～1，左上原點）。
 
 export const STYLES = [
-  { id: 'blur', title: '高斯模糊' },
+  { id: 'black', title: '黑色眼罩條' },
   { id: 'pixelate', title: '馬賽克' },
-  { id: 'solid', title: '實心色塊' },
+  { id: 'white', title: '純色條（白）' },
 ];
+
+/** 純色樣式的顏色（RGB）。 */
+export const FILLS = { black: [0, 0, 0], white: [255, 255, 255], solid: [41, 41, 46] };
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -65,6 +68,29 @@ export function eyesFrom(keypoints, ox = 0, oy = 0, sw = 1, sh = 1, pxW = 1, pxH
     const nx = k.x > 1.5 ? k.x / pxW : k.x, ny = k.y > 1.5 ? k.y / pxH : k.y; // 保險：萬一給的是像素
     return { x: ox + nx * sw, y: oy + ny * sh };
   });
+}
+
+/**
+ * 小臉的雙眼位置不準（模型輸入只有 128×128）：以臉為中心切一塊約 2.2 倍大的正方形再偵測一次。
+ * box 是正規化座標，W、H 是圖的像素。回傳像素矩形；太靠邊時往內移，不縮小。
+ */
+export function refineCrop(box, W, H, scale = 2.2) {
+  const side = Math.min(Math.max(box.w * W, box.h * H) * scale, W, H);
+  const cx = (box.x + box.w / 2) * W, cy = (box.y + box.h / 2) * H;
+  const s = Math.max(1, Math.round(side));
+  const x = clamp(Math.round(cx - s / 2), 0, Math.max(0, W - s)), y = clamp(Math.round(cy - s / 2), 0, Math.max(0, H - s));
+  return { x, y, w: Math.min(s, W - x), h: Math.min(s, H - y) };
+}
+
+/** 從切塊的偵測結果裡挑出框中心最接近目標臉中心（切塊內像素 tx、ty）的那一個。 */
+export function nearestDetection(dets, tx, ty) {
+  let best = null, bd = Infinity;
+  for (const d of dets) {
+    const dx = d.originX + d.width / 2 - tx, dy = d.originY + d.height / 2 - ty;
+    const dist = Math.hypot(dx, dy);
+    if (dist < Math.max(d.width, d.height) * 0.6 && dist < bd) { bd = dist; best = d; }
+  }
+  return best;
 }
 
 /** 正規化 → 像素整數矩形，至少 1px，限制在圖內。 */
@@ -146,9 +172,10 @@ export function applyMask(data, W, H, r, style, strength, weight) {
     return;
   }
   const side = Math.max(r.w, r.h);
-  if (style === 'solid') {
+  const fill = FILLS[style];
+  if (fill) {
     for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
-      const i = (y * W + x) * 4; data[i] = SOLID[0]; data[i + 1] = SOLID[1]; data[i + 2] = SOLID[2]; data[i + 3] = 255;
+      const i = (y * W + x) * 4; data[i] = fill[0]; data[i + 1] = fill[1]; data[i + 2] = fill[2]; data[i + 3] = 255;
     }
     return;
   }

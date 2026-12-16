@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人臉偵測與隱私遮罩 · ipadart.net</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="在 iPad、Chromebook 的瀏覽器裡偵測人臉並加上模糊、馬賽克或色塊遮罩，照片不會上傳。">
-<meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用高斯模糊、馬賽克或實心色塊遮住，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
+<meta name="description" content="在 iPad、Mac 的瀏覽器裡偵測人臉，用黑色眼罩條、馬賽克或白色純色條遮住雙眼，照片不會上傳。">
+<meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用黑色眼罩條、馬賽克或白色純色條遮住雙眼，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--btn:#e8e8ed;--stage:#e8e8ed;--pink:#e3549a;--pinkd:#c9387f;--red:#d70015;--orange:#c45500;--green:#1a7f37}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--btn:#2c2c2e;--stage:#111;--pinkd:#ff6fb2;--red:#ff6961;--orange:#ffb340;--green:#30d158}}
@@ -77,7 +77,7 @@ footer details{margin-top:8px}
 <header>
   <div>
     <h1>人臉偵測與隱私遮罩</h1>
-    <p class="sub">網頁版・iPad、Chromebook、Mac 打開就能用</p>
+    <p class="sub">網頁版・iPad、Mac 打開就能用</p>
   </div>
   <div class="lock"><span><b>照片不會上傳。</b>偵測和遮罩都在這台裝置的瀏覽器裡完成。</span></div>
 </header>
@@ -128,7 +128,7 @@ footer details{margin-top:8px}
   <div class="row">
     <span>遮罩</span>
     <div class="seg" id="segStyle" role="group" aria-label="遮罩樣式"></div>
-    <label>強度 <input type="range" id="rStrength" min="0" max="1" step="0.01" value="0.5"></label>
+    <label id="lStrength">馬賽克大小 <input type="range" id="rStrength" min="0" max="1" step="0.01" value="0.5"></label>
     <label>外擴 <input type="range" id="rPad" min="0" max="0.6" step="0.01" value="0.05"></label>
   </div>
   <div class="row">
@@ -139,7 +139,7 @@ footer details{margin-top:8px}
   </div>
   <p id="zero" class="warn" hidden>沒有偵測到臉，請在原圖上拖曳補框。</p>
   <p id="metaLine" class="hint"></p>
-  <p class="hint">自動偵測的臉只遮雙眼那一條（虛線範圍），臉型會留著；想遮整張臉，就用手指在那張臉上拖曳補一個框。匯出前請逐一核對每張臉。偵測可能漏掉側臉、戴口罩或很小的臉，敏感照片建議用實心色塊。網頁版匯出時會重新編碼成 JPEG，EXIF 與 GPS 一律去掉（拍攝時間、相機型號也一起去掉）。原圖不會被改動。</p>
+  <p class="hint">自動偵測的臉只遮雙眼那一條（虛線範圍），臉型會留著；想遮整張臉，就用手指在那張臉上拖曳補一個框。匯出前請逐一核對每張臉。偵測可能漏掉側臉、戴口罩或很小的臉；敏感照片建議手動補框，把整張臉遮起來。網頁版匯出時會重新編碼成 JPEG，EXIF 與 GPS 一律去掉（拍攝時間、相機型號也一起去掉）。原圖不會被改動。</p>
   <div class="row"><button id="bExport" class="primary" disabled>匯出遮罩副本</button></div>
   <div id="result" hidden>
     <div class="result">
@@ -158,11 +158,11 @@ footer details{margin-top:8px}
   人臉模型：Google MediaPipe Face Detector（BlazeFace short range），在瀏覽器裡用 WebAssembly 執行。第一次打開要下載約 15 MB，之後會快很多。
   <details><summary>相機、儲存與已知限制</summary>
     <ul>
-      <li>「拍一張」會叫出裝置的相機 App，拍完回到這裡。在 Chromebook 上可能會先出現選檔視窗。</li>
+      <li>「拍一張」會叫出裝置的相機 App，拍完回到這裡。</li>
       <li>「即時相機」第一次使用時，瀏覽器會問能不能用相機，請按「允許」。如果按過不允許，到瀏覽器的網站設定重新打開相機權限。</li>
       <li>從「照片」選圖時，iPad 可能已經先拿掉位置資訊，所以上方顯示的是這個網頁實際收到的中繼資料。</li>
       <li>超過 4096 像素的照片會先縮到 4096 再處理，iPad 的記憶體才不會不夠。</li>
-      <li>HEIC 照片在 iPad 上會自動轉成 JPEG；Chromebook 打不開 HEIC，請先轉成 JPEG。</li>
+      <li>HEIC 照片在 iPad 上會自動轉成 JPEG；如果其他裝置打不開 HEIC，請先轉成 JPEG。</li>
     </ul>
   </details>
   <p class="credit">ipadart.net · Apple AI 種子講師培訓 2026/12/16 · 大鬍公 林英斌</p>
@@ -176,13 +176,13 @@ footer details{margin-top:8px}
 </dialog>
 
 <script type="module">
-import { STYLES, maskRect, eyeBand, bandWeight, eyesFrom, toPixels, mergeDetections, tilesFor, applyMask, readJpegMeta, metaLine, clamp } from './lib/core.js';
+import { STYLES, maskRect, eyeBand, bandWeight, eyesFrom, refineCrop, nearestDetection, iou, toPixels, mergeDetections, tilesFor, applyMask, readJpegMeta, metaLine, clamp } from './lib/core.js';
 {
 const $ = (id) => document.getElementById(id);
 const MAX_FULL = 4096, MAX_WORK = 1400, MAX_DET = 2048;
 const S = {
   full: null, work: null, name: '', meta: null, boxes: [], sel: null, detected: false,
-  style: 'blur', strength: 0.5, pad: 0.05, compare: false, tiles: true,
+  style: 'black', strength: 0.5, pad: 0.05, compare: false, tiles: true,
   last: null, lastBlob: null,
 };
 let detImg = null, detVid = null, modelErr = null, nextId = 1;
@@ -295,6 +295,25 @@ function runDetector(det, canvas, minScore) {
     .filter((d) => d.score >= minScore);
 }
 
+// 對每張臉切一塊放大再偵測一次，取得比較準的雙眼位置（小臉、遠處的臉特別需要）。
+const rc = document.createElement('canvas');
+function refineEyes(src, boxes) {
+  if (!detImg) return;
+  const W = src.width, H = src.height, g = rc.getContext('2d', { willReadFrequently: true });
+  for (const b of boxes) {
+    const r = refineCrop(b, W, H);
+    if (r.w < 8 || r.h < 8) continue;
+    const k = 256 / Math.max(r.w, r.h);
+    rc.width = Math.max(1, Math.round(r.w * k)); rc.height = Math.max(1, Math.round(r.h * k));
+    g.drawImage(src, r.x, r.y, r.w, r.h, 0, 0, rc.width, rc.height);
+    let res;
+    try { res = detImg.detect(rc); } catch (e) { console.warn(e); continue; }
+    const dets = (res.detections || []).filter((d) => d.boundingBox && d.keypoints && d.keypoints.length >= 2).map((d) => ({ ...d.boundingBox, kp: d.keypoints }));
+    const d = nearestDetection(dets, ((b.x + b.w / 2) * W - r.x) * k, ((b.y + b.h / 2) * H - r.y) * k);
+    if (d) b.eyes = eyesFrom(d.kp, r.x / W, r.y / H, r.w / W, r.h / H, rc.width, rc.height);
+  }
+}
+
 async function findFaces(src, useTiles) {
   await modelReady;
   if (!detImg) return null;
@@ -311,7 +330,9 @@ async function findFaces(src, useTiles) {
       await new Promise((ok) => setTimeout(ok, 0));
     }
   }
-  return mergeDetections(all);
+  const merged = mergeDetections(all);
+  refineEyes(c, merged);
+  return merged;
 }
 
 async function detect() {
@@ -481,9 +502,12 @@ ro.observe($('stageA'));
 // ---------- 設定 ----------
 const seg = $('segStyle');
 seg.innerHTML = STYLES.map((s) => `<button data-v="${s.id}" aria-pressed="${s.id === S.style}">${s.title}</button>`).join('');
+function syncStrength() { $('rStrength').disabled = S.style !== 'pixelate'; $('lStrength').style.opacity = S.style === 'pixelate' ? '' : '.45'; }
+syncStrength();
 seg.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   S.style = b.dataset.v; for (const x of seg.children) x.setAttribute('aria-pressed', x === b);
+  syncStrength();
   S.last = null; $('result').hidden = true; renderPreview();
 });
 $('rStrength').addEventListener('input', (e) => { S.strength = +e.target.value; S.last = null; $('result').hidden = true; renderPreview(); });
@@ -520,8 +544,12 @@ $('bExport').addEventListener('click', async () => {
     li(`${out.width} × ${out.height} 像素・${(blob.size / 1048576).toFixed(1)} MB・遮罩 ${S.boxes.length} 個`);
     li('重新讀取副本：' + metaLine(meta), meta.hasExif || meta.hasGPS ? 'warn' : 'ok');
     if (still === null) li('人臉模型沒有載入，沒辦法再檢查一次副本。請放大逐張核對。', 'note');
-    else if (still.length) li(`副本上仍偵測到 ${still.length} 張臉：可能漏遮或遮得不夠，請提高強度或改用實心色塊。`, 'note');
-    else li('副本上偵測不到臉。仍請放大逐張核對。');
+    else {
+      // 只遮雙眼時臉型還在，副本上一定還找得到臉；只提醒沒有對到任何遮罩的臉。
+      const miss = still.filter((f) => !S.boxes.some((b) => { const o = iou(f, b); return o.iou >= 0.3 || o.overSmall >= 0.5; }));
+      if (miss.length) li(`副本上有 ${miss.length} 張臉沒有對到任何遮罩，可能漏掉了，請回原圖補框。`, 'note');
+      else li('每張找得到的臉都有遮罩。仍請放大逐張核對。');
+    }
     $('result').hidden = false;
     updateSaveHint();
     $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -609,6 +637,7 @@ function loop() {
         const res = detVid.detectForVideo(f, performance.now());
         liveBoxes = (res.detections || []).map((d) => ({ x: d.boundingBox.originX / f.width, y: d.boundingBox.originY / f.height, w: d.boundingBox.width / f.width, h: d.boundingBox.height / f.height, source: 'detected', eyes: eyesFrom(d.keypoints, 0, 0, 1, 1, f.width, f.height) }));
       } catch (e) { console.warn(e); }
+      refineEyes(f, liveBoxes);
     }
     cvA.width = f.width; cvA.height = f.height;
     const ga = cvA.getContext('2d'); ga.drawImage(f, 0, 0);
