@@ -2,6 +2,7 @@
 // 框一律用正規化座標 {x,y,w,h}（0～1，左上原點）。
 
 export const STYLES = [
+  { id: 'blur', title: '高斯模糊' },
   { id: 'black', title: '黑色眼罩條' },
   { id: 'pixelate', title: '馬賽克' },
   { id: 'white', title: '純色條（白）' },

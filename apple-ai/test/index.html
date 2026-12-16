@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人臉偵測與隱私遮罩 · ipadart.net</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="在 iPad、Mac 的瀏覽器裡偵測人臉，用黑色眼罩條、馬賽克或白色純色條遮住雙眼，照片不會上傳。">
-<meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用黑色眼罩條、馬賽克或白色純色條遮住雙眼，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
+<meta name="description" content="在 iPad、Mac 的瀏覽器裡偵測人臉，用高斯模糊、黑色眼罩條、馬賽克或白色純色條遮住雙眼，照片不會上傳。">
+<meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用高斯模糊、黑色眼罩條、馬賽克或白色純色條遮住雙眼，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--btn:#e8e8ed;--stage:#e8e8ed;--pink:#e3549a;--pinkd:#c9387f;--red:#d70015;--orange:#c45500;--green:#1a7f37}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--btn:#2c2c2e;--stage:#111;--pinkd:#ff6fb2;--red:#ff6961;--orange:#ffb340;--green:#30d158}}
@@ -44,7 +44,7 @@ button:disabled{opacity:.4;cursor:default}
 .pic .ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .empty{padding:40px 20px;text-align:center;color:var(--sub)}
 .empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
-.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding:8px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;padding:8px}
 .compare figure{margin:0;text-align:center;font-size:13px;color:var(--sub)}
 .compare canvas{border-radius:8px}
 .hint{font-size:14px;color:var(--sub);margin:0}
@@ -128,11 +128,11 @@ footer details{margin-top:8px}
   <div class="row">
     <span>遮罩</span>
     <div class="seg" id="segStyle" role="group" aria-label="遮罩樣式"></div>
-    <label id="lStrength">馬賽克大小 <input type="range" id="rStrength" min="0" max="1" step="0.01" value="0.5"></label>
+    <label id="lStrength">強度 <input type="range" id="rStrength" min="0" max="1" step="0.01" value="0.5"></label>
     <label>外擴 <input type="range" id="rPad" min="0" max="0.6" step="0.01" value="0.05"></label>
   </div>
   <div class="row">
-    <label><input type="checkbox" id="cCompare"> 三種並排比較</label>
+    <label><input type="checkbox" id="cCompare"> 四種並排比較</label>
     <label><input type="checkbox" id="cTiles" checked> 加強找小臉（團體照）</label>
     <button id="bDel" disabled>刪除選取框</button>
     <button id="bClear" disabled>清除全部框</button>
@@ -182,7 +182,7 @@ const $ = (id) => document.getElementById(id);
 const MAX_FULL = 4096, MAX_WORK = 1400, MAX_DET = 2048;
 const S = {
   full: null, work: null, name: '', meta: null, boxes: [], sel: null, detected: false,
-  style: 'black', strength: 0.5, pad: 0.05, compare: false, tiles: true,
+  style: 'blur', strength: 0.5, pad: 0.05, compare: false, tiles: true,
   last: null, lastBlob: null,
 };
 let detImg = null, detVid = null, modelErr = null, nextId = 1;
@@ -502,7 +502,7 @@ ro.observe($('stageA'));
 // ---------- 設定 ----------
 const seg = $('segStyle');
 seg.innerHTML = STYLES.map((s) => `<button data-v="${s.id}" aria-pressed="${s.id === S.style}">${s.title}</button>`).join('');
-function syncStrength() { $('rStrength').disabled = S.style !== 'pixelate'; $('lStrength').style.opacity = S.style === 'pixelate' ? '' : '.45'; }
+function syncStrength() { const on = S.style === 'blur' || S.style === 'pixelate'; $('rStrength').disabled = !on; $('lStrength').style.opacity = on ? '' : '.45'; }
 syncStrength();
 seg.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
