@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人臉偵測與隱私遮罩 · ipadart.net</title>
+<meta name="description" content="在 iPad、Chromebook 的瀏覽器裡偵測人臉並加上模糊、馬賽克或色塊遮罩，照片不會上傳。">
+<meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用高斯模糊、馬賽克或實心色塊遮住，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--btn:#e8e8ed;--stage:#e8e8ed;--pink:#e3549a;--pinkd:#c9387f;--red:#d70015;--orange:#c45500;--green:#1a7f37}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--btn:#2c2c2e;--stage:#111;--pinkd:#ff6fb2;--red:#ff6961;--orange:#ffb340;--green:#30d158}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--btn:#2c2c2e;--stage:#111;--pinkd:#ff6fb2;--red:#ff6961;--orange:#ffb340;--green:#30d158}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--sub);margin:0;font-size:15px}
+.lock{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--sub)}
+.lock b{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,.file{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--btn);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation}
+button:hover:not(:disabled),.file:hover{filter:brightness(.96)}
+button:focus-visible,.file:focus-within,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--pink);color:#fff;font-weight:600}
+.file input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.file{position:relative}
+.spacer{flex:1}
+.seg{display:inline-flex;background:var(--btn);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:38px;padding:6px 14px;border-radius:9px;background:transparent;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:600}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:17px;margin:0;display:flex;gap:8px;align-items:center}
+.card h2 .tag{margin-left:auto;font-size:13px;font-weight:500;color:var(--sub)}
+.pink{color:var(--pinkd)}
+.stage{border-radius:12px;overflow:hidden;background:var(--stage);min-height:260px;display:flex;align-items:center;justify-content:center}
+.pic{position:relative;max-width:100%;line-height:0}
+.pic canvas{display:block;width:100%;height:auto}
+.pic .ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.empty{padding:40px 20px;text-align:center;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding:8px}
+.compare figure{margin:0;text-align:center;font-size:13px;color:var(--sub)}
+.compare canvas{border-radius:8px}
+.hint{font-size:14px;color:var(--sub);margin:0}
+.warn{color:var(--red);font-weight:600}
+.note{color:var(--orange)}
+.ok{color:var(--green)}
+.settings{margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.row label{display:flex;gap:10px;align-items:center}
+input[type=range]{width:220px;accent-color:var(--pink);height:32px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}
+.cam{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.result{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start;margin-top:6px}
+@media(max-width:600px){.result{grid-template-columns:minmax(0,1fr)}}
+.result img{width:100%;border-radius:10px;display:block;-webkit-touch-callout:default}
+.result ul{margin:0;padding-left:1.2em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:10px;border:2px solid;border-radius:3px;margin-right:5px;vertical-align:-1px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:420px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{margin:0 0 8px;font-size:19px}
+dialog .row{justify-content:flex-end;margin-top:16px}
+footer{margin-top:28px;font-size:13px;color:var(--sub)}
+footer details{margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>人臉偵測與隱私遮罩</h1>
+    <p class="sub">網頁版・iPad、Chromebook、Mac 打開就能用</p>
+  </div>
+  <div class="lock"><span><b>照片不會上傳。</b>偵測和遮罩都在這台裝置的瀏覽器裡完成。</span></div>
+</header>
+
+<div class="bar">
+  <button id="bIllu">三人插圖</button>
+  <label class="file">選擇照片<input id="fPick" type="file" accept="image/*"></label>
+  <span class="spacer"></span>
+  <button id="bDetect" class="primary" disabled>偵測人臉</button>
+</div>
+
+<div class="cam">
+  <span>相機</span>
+  <div class="seg" id="segFace" role="group" aria-label="鏡頭">
+    <button data-v="user" aria-pressed="true">前鏡頭</button>
+    <button data-v="environment" aria-pressed="false">後鏡頭</button>
+  </div>
+  <label class="file">拍一張<input id="fShoot" type="file" accept="image/*" capture="user"></label>
+  <button id="bLive">即時相機</button>
+  <button id="bSnap" class="primary" hidden>拍照</button>
+  <button id="bStop" hidden>停止相機</button>
+  <label id="lMirror" hidden><input type="checkbox" id="cMirror" checked> 鏡像</label>
+  <span id="camMsg" class="hint"></span>
+</div>
+<p id="status" class="hint" style="margin-top:10px">正在載入人臉模型…</p>
+
+<div class="cards" style="margin-top:12px">
+  <section class="card">
+    <h2>原圖 <span class="tag" id="counts"></span></h2>
+    <div class="stage" id="stageA">
+      <div class="empty" id="emptyA"><b>還沒有圖片</b>按「三人插圖」、選擇照片，或用相機拍一張。</div>
+      <div class="pic" id="picA" hidden><canvas id="cvA"></canvas><canvas id="ovA" class="ov"></canvas></div>
+    </div>
+    <div class="legend"><span><i style="border-color:#30d158"></i>自動偵測</span><span><i style="border-color:#ff9f0a"></i>手動補框</span><span><i style="border-color:#0a84ff"></i>示範框</span><span>用手指在原圖上拖曳可以補框，點一下框可以選取。</span></div>
+  </section>
+  <section class="card">
+    <h2 class="pink">遮罩預覽</h2>
+    <div class="stage" id="stageB">
+      <div class="empty" id="emptyB"><b>尚未偵測</b>按「偵測人臉」查看遮罩預覽。</div>
+      <div class="pic" id="picB" hidden><canvas id="cvB"></canvas></div>
+      <div class="compare" id="cmp" hidden></div>
+    </div>
+  </section>
+</div>
+
+<section class="card settings">
+  <h2>隱私設定</h2>
+  <div class="row">
+    <span>遮罩</span>
+    <div class="seg" id="segStyle" role="group" aria-label="遮罩樣式"></div>
+    <label>強度 <input type="range" id="rStrength" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>外擴 <input type="range" id="rPad" min="0" max="0.6" step="0.01" value="0.05"></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="cCompare"> 三種並排比較</label>
+    <label><input type="checkbox" id="cTiles" checked> 加強找小臉（團體照）</label>
+    <button id="bDel" disabled>刪除選取框</button>
+    <button id="bClear" disabled>清除全部框</button>
+  </div>
+  <p id="zero" class="warn" hidden>沒有偵測到臉，請在原圖上拖曳補框。</p>
+  <p id="metaLine" class="hint"></p>
+  <p class="hint">匯出前請逐一核對每張臉。偵測可能漏掉側臉、戴口罩或很小的臉，敏感照片建議用實心色塊。網頁版匯出時會重新編碼成 JPEG，EXIF 與 GPS 一律去掉（拍攝時間、相機型號也一起去掉）。原圖不會被改動。</p>
+  <div class="row"><button id="bExport" class="primary" disabled>匯出遮罩副本</button></div>
+  <div id="result" hidden>
+    <div class="result">
+      <img id="resImg" alt="遮罩後的副本">
+      <div>
+        <p style="margin:0 0 6px"><b id="resName"></b></p>
+        <ul id="resList"></ul>
+        <div class="row" style="margin-top:12px"><button id="bSave" class="primary">儲存副本</button></div>
+        <p class="hint" id="saveHint" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  人臉模型：Google MediaPipe Face Detector（BlazeFace short range），在瀏覽器裡用 WebAssembly 執行。第一次打開要下載約 15 MB，之後會快很多。
+  <details><summary>相機、儲存與已知限制</summary>
+    <ul>
+      <li>「拍一張」會叫出裝置的相機 App，拍完回到這裡。在 Chromebook 上可能會先出現選檔視窗。</li>
+      <li>「即時相機」第一次使用時，瀏覽器會問能不能用相機，請按「允許」。如果按過不允許，到瀏覽器的網站設定重新打開相機權限。</li>
+      <li>從「照片」選圖時，iPad 可能已經先拿掉位置資訊，所以上方顯示的是這個網頁實際收到的中繼資料。</li>
+      <li>超過 4096 像素的照片會先縮到 4096 再處理，iPad 的記憶體才不會不夠。</li>
+      <li>HEIC 照片在 iPad 上會自動轉成 JPEG；Chromebook 打不開 HEIC，請先轉成 JPEG。</li>
+    </ul>
+  </details>
+  <p class="credit">ipadart.net · Apple AI 種子講師培訓 2026/12/16 · 大鬍公 林英斌</p>
+</footer>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dlgT"></h3>
+  <p id="dlgM" style="margin:0"></p>
+  <div class="row"><button id="dlgNo">取消</button><button id="dlgYes" class="primary">仍要匯出</button></div>
+</dialog>
+
+<script type="module">
+import { STYLES, maskRect, toPixels, mergeDetections, tilesFor, applyMask, readJpegMeta, metaLine, clamp } from './lib/core.js';
+{
+const $ = (id) => document.getElementById(id);
+const MAX_FULL = 4096, MAX_WORK = 1400, MAX_DET = 2048;
+const S = {
+  full: null, work: null, name: '', meta: null, boxes: [], sel: null, detected: false,
+  style: 'blur', strength: 0.5, pad: 0.05, compare: false, tiles: true,
+  last: null, lastBlob: null,
+};
+let detImg = null, detVid = null, modelErr = null, nextId = 1;
+let downloads = null;
+
+// ---------- 模型 ----------
+const modelReady = (async () => {
+  try {
+    const vision = await import('./lib/vision_bundle.mjs');
+    const base = new URL('./lib/wasm', location.href).href.replace(/\/$/, '');
+    const fileset = await vision.FilesetResolver.forVisionTasks(base);
+    const b64 = (await import('./models/blaze_face_short_range.js')).default;
+    const bin = atob(b64), model = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) model[i] = bin.charCodeAt(i);
+    const mk = (mode) => vision.FaceDetector.createFromOptions(fileset, {
+      baseOptions: { modelAssetBuffer: model.slice(), delegate: 'CPU' }, runningMode: mode, minDetectionConfidence: 0.5,
+    });
+    detImg = await mk('IMAGE');
+    detVid = await mk('VIDEO');
+    setStatus('人臉模型已就緒。', '');
+  } catch (e) {
+    modelErr = e; console.error(e);
+    setStatus('人臉模型載入失敗，還是可以用手指拖曳補框來遮臉。（' + (e && e.message || e) + '）', 'warn');
+  }
+  refreshButtons();
+})();
+
+function setStatus(t, cls) { const s = $('status'); s.textContent = t; s.className = 'hint ' + (cls || ''); }
+
+// ---------- 載入圖片 ----------
+function canvasOf(src, w, h, max) {
+  const k = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+
+function setPhoto(fullCanvas, name, meta, boxes = []) {
+  stopLive();
+  S.full = fullCanvas; S.work = canvasOf(fullCanvas, fullCanvas.width, fullCanvas.height, MAX_WORK);
+  S.name = name; S.meta = meta; S.boxes = boxes; S.sel = null; S.detected = false;
+  S.last = null; $('result').hidden = true;
+  $('metaLine').textContent = meta ? '原圖：' + metaLine(meta) : '';
+  render();
+}
+
+async function loadFile(file) {
+  if (!file) return;
+  try {
+    setStatus('正在讀取照片…');
+    const buf = await file.arrayBuffer();
+    const meta = readJpegMeta(buf);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const full = canvasOf(img, img.naturalWidth, img.naturalHeight, MAX_FULL);
+    URL.revokeObjectURL(url);
+    const shrunk = Math.max(img.naturalWidth, img.naturalHeight) > MAX_FULL;
+    setPhoto(full, (file.name || '照片').replace(/\.[^.]+$/, ''), meta);
+    setStatus(shrunk ? '照片超過 4096 像素，已縮到 4096 再處理。' : '照片已載入，正在偵測人臉…');
+    await detect();
+  } catch (e) {
+    console.error(e);
+    setStatus('打不開這張圖片。如果是 HEIC，請先轉成 JPEG 再試。', 'warn');
+  }
+}
+
+$('fPick').addEventListener('change', (e) => { loadFile(e.target.files[0]); e.target.value = ''; });
+$('fShoot').addEventListener('change', (e) => { loadFile(e.target.files[0]); e.target.value = ''; });
+
+// ---------- 三人插圖（原創示範圖） ----------
+function illustration() {
+  const W = 1200, H = 800, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = 'rgb(235,242,242)'; g.fillRect(0, 0, W, H);
+  const cxs = [0.22, 0.5, 0.78], hy = 320, hr = 120;
+  const skins = ['rgb(237,199,158)', 'rgb(158,107,77)', 'rgb(250,214,179)'];
+  const shirts = ['rgb(51,115,107)', 'rgb(204,92,46)', 'rgb(31,46,77)'];
+  const ell = (x, y, w, h) => { g.beginPath(); g.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); g.fill(); };
+  cxs.forEach((r, i) => {
+    const cx = r * W;
+    g.fillStyle = shirts[i]; ell(cx - 160, 520, 320, 420);
+    g.fillStyle = skins[i]; g.fillRect(cx - 35, hy + 90, 70, 110);
+    g.fillStyle = 'rgb(26,36,61)'; ell(cx - hr - 12, hy - hr - 22, (hr + 12) * 2, hr * 1.6);
+    g.fillStyle = skins[i]; ell(cx - hr + 8, hy - hr + 30, (hr - 8) * 2, (hr - 8) * 2);
+    g.fillStyle = 'rgb(20,20,26)'; ell(cx - 45, hy + 5, 18, 24); ell(cx + 27, hy + 5, 18, 24);
+    g.strokeStyle = 'rgb(20,20,26)'; g.lineWidth = 6; g.lineCap = 'round';
+    g.beginPath(); g.arc(cx, hy + 45, 34, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
+    g.fillStyle = '#fff'; g.font = 'bold 56px -apple-system, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+    g.fillText('ABC'[i], cx, 690);
+  });
+  const boxes = cxs.map((r) => ({ id: nextId++, x: (r * W - 145) / W, y: (hy - 160) / H, w: 290 / W, h: 300 / H, source: 'preset' }));
+  return { c, boxes };
+}
+$('bIllu').addEventListener('click', () => {
+  const { c, boxes } = illustration();
+  setPhoto(c, '三人插圖', null, boxes);
+  S.detected = true;
+  setStatus('插圖的臉模型通常抓不到，所以附了三個示範框。可以拖曳補框或刪除。');
+  render();
+});
+
+// ---------- 偵測 ----------
+function runDetector(det, canvas, minScore) {
+  const res = det.detect(canvas);
+  return (res.detections || []).filter((d) => d.boundingBox).map((d) => ({ ...d.boundingBox, score: (d.categories && d.categories[0] && d.categories[0].score) || 0 }))
+    .filter((d) => d.score >= minScore);
+}
+
+async function findFaces(src, useTiles) {
+  await modelReady;
+  if (!detImg) return null;
+  const c = canvasOf(src, src.width, src.height, MAX_DET);
+  const W = c.width, H = c.height;
+  let all = runDetector(detImg, c, 0.5).map((d) => ({ x: d.originX / W, y: d.originY / H, w: d.width / W, h: d.height / H, score: d.score }));
+  if (useTiles) {
+    const t = document.createElement('canvas'), tg = t.getContext('2d', { willReadFrequently: true });
+    for (const r of tilesFor(W, H)) {
+      t.width = r.w; t.height = r.h; tg.drawImage(c, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+      for (const d of runDetector(detImg, t, 0.6)) {
+        all.push({ x: (r.x + d.originX) / W, y: (r.y + d.originY) / H, w: d.width / W, h: d.height / H, score: d.score });
+      }
+      await new Promise((ok) => setTimeout(ok, 0));
+    }
+  }
+  return mergeDetections(all);
+}
+
+async function detect() {
+  if (!S.full) return;
+  $('bDetect').disabled = true;
+  setStatus(detImg ? '正在偵測人臉…' : '人臉模型還在載入，請稍候…');
+  const photo = S.full;
+  const found = await findFaces(photo, S.tiles);
+  if (S.full !== photo) return;
+  if (found === null) { setStatus('人臉模型沒有載入，沒辦法自動偵測。請在原圖上拖曳補框。', 'warn'); refreshButtons(); return; }
+  S.boxes = S.boxes.filter((b) => b.source !== 'detected')
+    .concat(found.map((d) => ({ id: nextId++, x: d.x, y: d.y, w: d.w, h: d.h, source: 'detected', score: d.score })));
+  S.detected = true; S.sel = null; S.last = null; $('result').hidden = true;
+  setStatus(found.length ? `偵測到 ${found.length} 張臉。請放大逐一核對，漏掉的臉用手指拖曳補框。` : '沒有偵測到臉。', found.length ? '' : 'warn');
+  render();
+}
+$('bDetect').addEventListener('click', detect);
+
+// ---------- 畫面 ----------
+const cvA = $('cvA'), ovA = $('ovA'), cvB = $('cvB');
+let drag = null;
+
+function render() {
+  if (live) return;
+  $('emptyA').hidden = !!S.work; $('picA').hidden = !S.work; ovA.hidden = false;
+  if (S.work) {
+    cvA.width = S.work.width; cvA.height = S.work.height;
+    cvA.getContext('2d').drawImage(S.work, 0, 0);
+    fit($('picA'), cvA);
+    drawOverlay();
+  }
+  const auto = S.boxes.filter((b) => b.source === 'detected').length;
+  const man = S.boxes.filter((b) => b.source === 'manual').length;
+  const pre = S.boxes.filter((b) => b.source === 'preset').length;
+  $('counts').textContent = S.work ? `自動 ${auto}・手動 ${man}${pre ? '・示範 ' + pre : ''}` : '';
+  $('zero').hidden = !(S.detected && S.boxes.length === 0);
+  renderPreview();
+  refreshButtons();
+}
+
+// 圖的顯示大小：寬度填滿卡片，但直式照片最高約到視窗的六成，覆蓋層跟著同一個大小。
+function fit(pic, canvas) {
+  const sw = pic.parentElement.clientWidth || 600;
+  const maxH = Math.max(240, window.innerHeight * 0.62);
+  pic.style.width = Math.floor(Math.min(sw, maxH * canvas.width / canvas.height)) + 'px';
+}
+
+function drawOverlay() {
+  const r = ovA.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  ovA.width = Math.max(1, Math.round(r.width * dpr)); ovA.height = Math.max(1, Math.round(r.height * dpr));
+  const g = ovA.getContext('2d'), W = ovA.width, H = ovA.height;
+  g.clearRect(0, 0, W, H);
+  const col = { detected: '#30d158', manual: '#ff9f0a', preset: '#0a84ff' };
+  for (const b of S.boxes) {
+    const m = maskRect(b, S.pad);
+    if (b.source === 'detected' && S.pad > 0) {
+      g.setLineDash([6 * dpr, 6 * dpr]); g.lineWidth = 1.5 * dpr; g.strokeStyle = col.detected;
+      g.strokeRect(m.x * W, m.y * H, m.w * W, m.h * H); g.setLineDash([]);
+    }
+    g.lineWidth = (b.id === S.sel ? 5 : 3) * dpr;
+    g.strokeStyle = b.id === S.sel ? '#e3549a' : col[b.source];
+    g.strokeRect(b.x * W, b.y * H, b.w * W, b.h * H);
+  }
+  if (drag && drag.moved) {
+    const x = Math.min(drag.x0, drag.x1), y = Math.min(drag.y0, drag.y1);
+    g.lineWidth = 3 * dpr; g.strokeStyle = '#ff9f0a'; g.setLineDash([8 * dpr, 6 * dpr]);
+    g.strokeRect(x * W, y * H, Math.abs(drag.x1 - drag.x0) * W, Math.abs(drag.y1 - drag.y0) * H); g.setLineDash([]);
+  }
+}
+
+function masked(srcCanvas, style, strength) {
+  const W = srcCanvas.width, H = srcCanvas.height;
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const g = out.getContext('2d', { willReadFrequently: true });
+  g.drawImage(srcCanvas, 0, 0);
+  if (S.boxes.length) {
+    const img = g.getImageData(0, 0, W, H);
+    for (const b of S.boxes) applyMask(img.data, W, H, toPixels(maskRect(b, S.pad), W, H), style, strength);
+    g.putImageData(img, 0, 0);
+  }
+  return out;
+}
+
+let pvQueued = false;
+function renderPreview() {
+  if (pvQueued) return; pvQueued = true;
+  requestAnimationFrame(() => {
+    pvQueued = false;
+    const show = S.work && (S.detected || S.boxes.length);
+    $('emptyB').hidden = !!show;
+    if (!show) { $('picB').hidden = true; $('cmp').hidden = true; return; }
+    if (S.compare) {
+      $('picB').hidden = true; const cmp = $('cmp'); cmp.hidden = false; cmp.textContent = '';
+      const small = canvasOf(S.work, S.work.width, S.work.height, 700);
+      for (const st of STYLES) {
+        const f = document.createElement('figure'), c = masked(small, st.id, S.strength), cap = document.createElement('figcaption');
+        c.style.width = '100%'; cap.textContent = st.title; f.append(c, cap); cmp.append(f);
+      }
+    } else {
+      $('cmp').hidden = true; $('picB').hidden = false;
+      const m = masked(S.work, S.style, S.strength);
+      cvB.width = m.width; cvB.height = m.height; cvB.getContext('2d').drawImage(m, 0, 0);
+      fit($('picB'), cvB);
+    }
+  });
+}
+
+function refreshButtons() {
+  $('bDetect').disabled = !S.full || live || !!modelErr || !detImg;
+  $('bExport').disabled = !S.full || live;
+  $('bDel').disabled = S.sel == null;
+  $('bClear').disabled = !S.boxes.length;
+}
+
+// ---------- 補框（手指／滑鼠／觸控筆） ----------
+function pt(e) { const r = ovA.getBoundingClientRect(); return { x: clamp((e.clientX - r.left) / r.width, 0, 1), y: clamp((e.clientY - r.top) / r.height, 0, 1) }; }
+ovA.addEventListener('pointerdown', (e) => {
+  if (!S.work) return;
+  ovA.setPointerCapture(e.pointerId);
+  const p = pt(e); drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y, moved: false };
+});
+ovA.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const p = pt(e); drag.x1 = p.x; drag.y1 = p.y;
+  const r = ovA.getBoundingClientRect();
+  if (Math.hypot((drag.x1 - drag.x0) * r.width, (drag.y1 - drag.y0) * r.height) > 10) drag.moved = true;
+  drawOverlay();
+});
+function endDrag(e) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.moved) {
+    const x = Math.min(d.x0, d.x1), y = Math.min(d.y0, d.y1), w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0);
+    if (w > 0.01 && h > 0.01) { const b = { id: nextId++, x, y, w, h, source: 'manual' }; S.boxes.push(b); S.sel = b.id; S.detected = true; S.last = null; $('result').hidden = true; }
+  } else {
+    const hits = S.boxes.filter((b) => d.x0 >= b.x && d.x0 <= b.x + b.w && d.y0 >= b.y && d.y0 <= b.y + b.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h);
+    S.sel = hits.length ? hits[0].id : null;
+  }
+  render();
+}
+ovA.addEventListener('pointerup', endDrag);
+ovA.addEventListener('pointercancel', () => { drag = null; drawOverlay(); });
+$('bDel').addEventListener('click', () => { S.boxes = S.boxes.filter((b) => b.id !== S.sel); S.sel = null; S.last = null; $('result').hidden = true; render(); });
+$('bClear').addEventListener('click', () => { S.boxes = []; S.sel = null; S.last = null; $('result').hidden = true; render(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Backspace' || e.key === 'Delete') && S.sel != null && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('bDel').click(); }
+});
+const ro = new ResizeObserver(() => {
+  if (live) return;
+  if (S.work) { fit($('picA'), cvA); drawOverlay(); }
+  if (!$('picB').hidden) fit($('picB'), cvB);
+});
+ro.observe($('stageA'));
+
+// ---------- 設定 ----------
+const seg = $('segStyle');
+seg.innerHTML = STYLES.map((s) => `<button data-v="${s.id}" aria-pressed="${s.id === S.style}">${s.title}</button>`).join('');
+seg.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.style = b.dataset.v; for (const x of seg.children) x.setAttribute('aria-pressed', x === b);
+  S.last = null; $('result').hidden = true; renderPreview();
+});
+$('rStrength').addEventListener('input', (e) => { S.strength = +e.target.value; S.last = null; $('result').hidden = true; renderPreview(); });
+$('rPad').addEventListener('input', (e) => { S.pad = +e.target.value; S.last = null; $('result').hidden = true; drawOverlay(); renderPreview(); });
+$('cCompare').addEventListener('change', (e) => { S.compare = e.target.checked; renderPreview(); });
+$('cTiles').addEventListener('change', (e) => { S.tiles = e.target.checked; });
+
+// ---------- 匯出 ----------
+function ask(title, msg) {
+  return new Promise((ok) => {
+    const d = $('dlg'); $('dlgT').textContent = title; $('dlgM').textContent = msg;
+    const done = (v) => { d.close(); $('dlgYes').onclick = $('dlgNo').onclick = null; ok(v); };
+    $('dlgYes').onclick = () => done(true); $('dlgNo').onclick = () => done(false);
+    d.showModal();
+  });
+}
+
+$('bExport').addEventListener('click', async () => {
+  if (!S.full) return;
+  if (!S.boxes.length && !(await ask('沒有任何遮罩', '目前沒有偵測到臉，也沒有手動補框。副本的畫面會和原圖一樣，仍要匯出嗎？'))) return;
+  const btn = $('bExport'); btn.disabled = true; btn.textContent = '正在產生副本…';
+  try {
+    await new Promise((ok) => setTimeout(ok, 30));
+    const out = masked(S.full, S.style, S.strength);
+    const blob = await new Promise((ok, no) => out.toBlob((b) => (b ? ok(b) : no(new Error('toBlob'))), 'image/jpeg', 0.92));
+    const meta = readJpegMeta(await blob.arrayBuffer());
+    const still = await findFaces(out, S.tiles);
+    const name = (S.name || '照片') + '-遮罩.jpg';
+    if (S.lastUrl) URL.revokeObjectURL(S.lastUrl);
+    S.lastUrl = URL.createObjectURL(blob); S.lastBlob = blob; S.lastName = name;
+    $('resImg').src = S.lastUrl; $('resName').textContent = name;
+    const list = $('resList'); list.textContent = '';
+    const li = (t, cls) => { const x = document.createElement('li'); x.textContent = t; if (cls) x.className = cls; list.append(x); };
+    li(`${out.width} × ${out.height} 像素・${(blob.size / 1048576).toFixed(1)} MB・遮罩 ${S.boxes.length} 個`);
+    li('重新讀取副本：' + metaLine(meta), meta.hasExif || meta.hasGPS ? 'warn' : 'ok');
+    if (still === null) li('人臉模型沒有載入，沒辦法再檢查一次副本。請放大逐張核對。', 'note');
+    else if (still.length) li(`副本上仍偵測到 ${still.length} 張臉：可能漏遮或遮得不夠，請提高強度或改用實心色塊。`, 'note');
+    else li('副本上偵測不到臉。仍請放大逐張核對。');
+    $('result').hidden = false;
+    updateSaveHint();
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) {
+    console.error(e); setStatus('產生副本時出錯：' + (e.message || e), 'warn');
+  } finally {
+    btn.textContent = '匯出遮罩副本'; refreshButtons();
+  }
+});
+
+const inClaude = typeof window.claude === 'object' && window.claude && typeof window.claude.use === 'function';
+if (inClaude) window.claude.use('downloads').then((d) => { downloads = d; updateSaveHint(); }).catch(() => {});
+
+function updateSaveHint() {
+  const canSave = downloads || !inClaude;
+  $('bSave').hidden = !canSave;
+  $('saveHint').textContent = canSave
+    ? 'iPad 也可以長按左邊的圖，選「加入照片」。'
+    : '長按左邊的圖，選「加入照片」或「儲存影像」；電腦上可在圖上按右鍵另存。';
+}
+
+$('bSave').addEventListener('click', async () => {
+  if (!S.lastBlob) return;
+  if (downloads) {
+    try { await downloads.save({ filename: S.lastName, data: S.lastBlob }); $('saveHint').textContent = '已交給裝置儲存。'; }
+    catch (e) { $('saveHint').textContent = e && e.code === 'declined' ? '已取消儲存。' : '這裡沒辦法直接存檔，請長按左邊的圖，選「加入照片」。'; }
+    return;
+  }
+  const a = document.createElement('a'); a.href = S.lastUrl; a.download = S.lastName; document.body.append(a); a.click(); a.remove();
+});
+
+// ---------- 相機 ----------
+let facing = 'user', live = false, stream = null, video = null, raf = 0, liveBoxes = [];
+const segFace = $('segFace');
+segFace.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  facing = b.dataset.v; for (const x of segFace.children) x.setAttribute('aria-pressed', x === b);
+  $('fShoot').setAttribute('capture', facing);
+  $('cMirror').checked = facing === 'user';
+  if (live) startLive();
+});
+
+async function startLive() {
+  stopStream();
+  $('camMsg').textContent = '';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('camMsg').textContent = '這個瀏覽器不提供即時相機（需要 https）。請用「拍一張」。'; return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (e) {
+    const n = e && e.name;
+    $('camMsg').textContent = n === 'NotAllowedError' || n === 'SecurityError'
+      ? '相機沒有被允許。請到瀏覽器的網站設定允許相機，或改用「拍一張」。'
+      : n === 'NotFoundError' ? '找不到可用的相機。' : '相機啟動失敗：' + (e.message || n);
+    return;
+  }
+  video = document.createElement('video'); video.playsInline = true; video.muted = true; video.srcObject = stream;
+  await video.play();
+  live = true; S.last = null; $('result').hidden = true;
+  $('emptyA').hidden = $('emptyB').hidden = true; $('picA').hidden = $('picB').hidden = false; ovA.hidden = true; $('cmp').hidden = true;
+  ['bSnap', 'bStop', 'lMirror'].forEach((id) => ($(id).hidden = false)); $('bLive').hidden = true;
+  refreshButtons();
+  loop();
+}
+
+const frame = document.createElement('canvas');
+function grab(maxSide) {
+  const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return null;
+  const k = Math.min(1, maxSide / Math.max(vw, vh));
+  frame.width = Math.round(vw * k); frame.height = Math.round(vh * k);
+  const g = frame.getContext('2d', { willReadFrequently: true });
+  g.save();
+  if ($('cMirror').checked) { g.translate(frame.width, 0); g.scale(-1, 1); }
+  g.drawImage(video, 0, 0, frame.width, frame.height); g.restore();
+  return frame;
+}
+
+function loop() {
+  if (!live) return;
+  const f = grab(640);
+  if (f) {
+    if (detVid) {
+      try {
+        const res = detVid.detectForVideo(f, performance.now());
+        liveBoxes = (res.detections || []).map((d) => ({ x: d.boundingBox.originX / f.width, y: d.boundingBox.originY / f.height, w: d.boundingBox.width / f.width, h: d.boundingBox.height / f.height, source: 'detected' }));
+      } catch (e) { console.warn(e); }
+    }
+    cvA.width = f.width; cvA.height = f.height;
+    const ga = cvA.getContext('2d'); ga.drawImage(f, 0, 0);
+    ga.lineWidth = 3; ga.strokeStyle = '#30d158';
+    for (const b of liveBoxes) ga.strokeRect(b.x * f.width, b.y * f.height, b.w * f.width, b.h * f.height);
+    const saved = S.boxes; S.boxes = liveBoxes; const m = masked(f, S.style, S.strength); S.boxes = saved;
+    cvB.width = m.width; cvB.height = m.height; cvB.getContext('2d').drawImage(m, 0, 0);
+    fit($('picA'), cvA); fit($('picB'), cvB);
+    $('camMsg').textContent = detVid ? `即時遮罩中・偵測到 ${liveBoxes.length} 張臉` : '人臉模型還在載入…';
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+function stopStream() { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; cancelAnimationFrame(raf); }
+function stopLive() {
+  if (!live) return;
+  live = false; stopStream();
+  ['bSnap', 'bStop', 'lMirror'].forEach((id) => ($(id).hidden = true)); $('bLive').hidden = false; $('camMsg').textContent = '';
+}
+$('bLive').addEventListener('click', startLive);
+$('bStop').addEventListener('click', () => { stopLive(); render(); });
+$('bSnap').addEventListener('click', async () => {
+  const f = grab(MAX_FULL); if (!f) return;
+  const c = document.createElement('canvas'); c.width = f.width; c.height = f.height; c.getContext('2d').drawImage(f, 0, 0);
+  stopLive();
+  const t = new Date(), p = (n) => String(n).padStart(2, '0');
+  setPhoto(c, `相機-${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}${p(t.getSeconds())}`, null);
+  await detect();
+});
+
+window.addEventListener('pagehide', stopStream);
+refreshButtons();
+}
+</script>
+</body>
+</html>
