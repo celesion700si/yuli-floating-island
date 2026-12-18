@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人臉偵測與隱私遮罩 · ipadart.net</title>
-<meta name="description" content="在 iPad、Chromebook 的瀏覽器裡偵測人臉並加上模糊、馬賽克或色塊遮罩，照片不會上傳。">
+<meta name="description" content="在 iPad、Mac 的瀏覽器裡偵測人臉並加上模糊、馬賽克或色塊遮罩，照片不會上傳。">
 <meta name="claude:search" content="網頁版的人臉遮罩工具：打開照片或用相機拍照，自動偵測人臉，用高斯模糊、馬賽克或實心色塊遮住，漏掉的臉可以用手指拖曳補框，再另存一份去掉 EXIF 與 GPS 的副本。白底極簡、粉紅色重點按鈕，左右兩張卡片對照原圖與遮罩預覽。也叫打馬賽克工具、照片隱私遮罩、face blur。">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--btn:#e8e8ed;--stage:#e8e8ed;--pink:#e3549a;--pinkd:#c9387f;--red:#d70015;--orange:#c45500;--green:#1a7f37}
@@ -76,7 +76,7 @@ footer details{margin-top:8px}
 <header>
   <div>
     <h1>人臉偵測與隱私遮罩</h1>
-    <p class="sub">網頁版・iPad、Chromebook、Mac 打開就能用</p>
+    <p class="sub">網頁版・iPad、Mac 打開就能用</p>
   </div>
   <div class="lock"><span><b>照片不會上傳。</b>偵測和遮罩都在這台裝置的瀏覽器裡完成。</span></div>
 </header>
@@ -157,11 +157,11 @@ footer details{margin-top:8px}
   人臉模型：Google MediaPipe Face Detector（BlazeFace short range），在瀏覽器裡用 WebAssembly 執行。第一次打開要下載約 15 MB，之後會快很多。
   <details><summary>相機、儲存與已知限制</summary>
     <ul>
-      <li>「拍一張」會叫出裝置的相機 App，拍完回到這裡。在 Chromebook 上可能會先出現選檔視窗。</li>
+      <li>「拍一張」會叫出裝置的相機 App，拍完回到這裡。</li>
       <li>「即時相機」第一次使用時，瀏覽器會問能不能用相機，請按「允許」。如果按過不允許，到瀏覽器的網站設定重新打開相機權限。</li>
       <li>從「照片」選圖時，iPad 可能已經先拿掉位置資訊，所以上方顯示的是這個網頁實際收到的中繼資料。</li>
       <li>超過 4096 像素的照片會先縮到 4096 再處理，iPad 的記憶體才不會不夠。</li>
-      <li>HEIC 照片在 iPad 上會自動轉成 JPEG；Chromebook 打不開 HEIC，請先轉成 JPEG。</li>
+      <li>HEIC 照片在 iPad 上會自動轉成 JPEG；如果其他裝置打不開 HEIC，請先轉成 JPEG。</li>
     </ul>
   </details>
   <p class="credit">ipadart.net · Apple AI 種子講師培訓 2026/12/16 · 大鬍公 林英斌</p>
